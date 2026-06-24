@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Open the standalone, same-LAN reachability diagnostic page. -->
+    <record id="action_pos_printer_diagnostics" model="ir.actions.act_url">
+        <field name="name">Printer Diagnostics</field>
+        <field name="url">/pos_network_printer/diagnostics</field>
+        <field name="target">new</field>
+    </record>
+
+    <menuitem id="menu_pos_printer_job"
+              name="Printer Jobs"
+              parent="point_of_sale.menu_point_config_product"
+              action="action_pos_printer_job"
+              groups="point_of_sale.group_pos_manager"
+              sequence="91"/>
+
+    <menuitem id="menu_pos_printer_diagnostics"
+              name="Printer Diagnostics"
+              parent="point_of_sale.menu_point_config_product"
+              action="action_pos_printer_diagnostics"
+              groups="point_of_sale.group_pos_manager"
+              sequence="92"/>
+
+</odoo>

@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_pos_printer_job_list" model="ir.ui.view">
+        <field name="name">pos.printer.job.list</field>
+        <field name="model">pos.printer.job</field>
+        <field name="arch" type="xml">
+            <list string="Printer Jobs" create="false"
+                  decoration-danger="state == 'failed'"
+                  decoration-success="state == 'success'">
+                <field name="create_date" string="Time"/>
+                <field name="printer_id" optional="show"/>
+                <field name="printer_name" optional="hide"/>
+                <field name="printer_ip"/>
+                <field name="station_type" optional="show"/>
+                <field name="config_id" optional="show"/>
+                <field name="pos_reference" optional="hide"/>
+                <field name="attempts"/>
+                <field name="state" widget="badge"
+                       decoration-danger="state == 'failed'"
+                       decoration-success="state == 'success'"/>
+                <field name="company_id" groups="base.group_multi_company"
+                       optional="hide"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_pos_printer_job_form" model="ir.ui.view">
+        <field name="name">pos.printer.job.form</field>
+        <field name="model">pos.printer.job</field>
+        <field name="arch" type="xml">
+            <form string="Printer Job" create="false" edit="false">
+                <sheet>
+                    <widget name="web_ribbon" title="Failed"
+                            bg_color="text-bg-danger" invisible="state != 'failed'"/>
+                    <widget name="web_ribbon" title="Success"
+                            bg_color="text-bg-success" invisible="state != 'success'"/>
+                    <group>
+                        <group string="Printer">
+                            <field name="printer_id"/>
+                            <field name="printer_name"/>
+                            <field name="printer_ip"/>
+                            <field name="printer_type"/>
+                            <field name="station_type"/>
+                        </group>
+                        <group string="Context">
+                            <field name="state"/>
+                            <field name="attempts"/>
+                            <field name="config_id"/>
+                            <field name="session_id"/>
+                            <field name="pos_reference"/>
+                            <field name="create_date" string="Server Time"/>
+                            <field name="client_timestamp"/>
+                            <field name="company_id"
+                                   groups="base.group_multi_company"/>
+                        </group>
+                    </group>
+                    <group string="Error Detail" invisible="state == 'success'">
+                        <field name="error_message" nolabel="1"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_pos_printer_job_search" model="ir.ui.view">
+        <field name="name">pos.printer.job.search</field>
+        <field name="model">pos.printer.job</field>
+        <field name="arch" type="xml">
+            <search string="Printer Jobs">
+                <field name="printer_id"/>
+                <field name="printer_ip"/>
+                <field name="config_id"/>
+                <field name="pos_reference"/>
+                <filter name="failed" string="Failures"
+                        domain="[('state', '=', 'failed')]"/>
+                <filter name="success" string="Successes"
+                        domain="[('state', '=', 'success')]"/>
+                <separator/>
+                <filter name="today" string="Today"
+                        domain="[('create_date', '&gt;=', datetime.datetime.combine(context_today(), datetime.time(0,0,0)))]"/>
+                <group expand="0" string="Group By">
+                    <filter name="group_state" string="Result"
+                            context="{'group_by': 'state'}"/>
+                    <filter name="group_printer" string="Printer"
+                            context="{'group_by': 'printer_id'}"/>
+                    <filter name="group_station" string="Station"
+                            context="{'group_by': 'station_type'}"/>
+                    <filter name="group_config" string="Point of Sale"
+                            context="{'group_by': 'config_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_pos_printer_job" model="ir.actions.act_window">
+        <field name="name">Printer Jobs</field>
+        <field name="res_model">pos.printer.job</field>
+        <field name="view_mode">list,form</field>
+        <field name="search_view_id" ref="view_pos_printer_job_search"/>
+        <field name="context">{'search_default_failed': 1}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">No print jobs logged yet</p>
+            <p>
+                Once a Point of Sale starts sending tickets to its kitchen and
+                bar printers, every attempt (and especially every failure) is
+                recorded here so you can monitor printer health remotely.
+            </p>
+        </field>
+    </record>
+
+</odoo>

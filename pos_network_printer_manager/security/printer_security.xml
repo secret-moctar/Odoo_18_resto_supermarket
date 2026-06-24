@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+
+    <!-- Keep the print-job log scoped per company in a multi-company setup. -->
+    <record id="pos_printer_job_company_rule" model="ir.rule">
+        <field name="name">POS Printer Job: multi-company</field>
+        <field name="model_id" ref="model_pos_printer_job"/>
+        <field name="global" eval="True"/>
+        <field name="domain_force">
+            ['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]
+        </field>
+    </record>
+
+</odoo>

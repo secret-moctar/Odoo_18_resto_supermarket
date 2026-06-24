@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+
+        <!-- Example Epson ePOS order printers for a typical restaurant.
+             IP addresses are placeholders; replace with the real static IPs
+             of the printers on the restaurant LAN. -->
+
+        <record id="demo_printer_kitchen" model="pos.printer">
+            <field name="name">Kitchen</field>
+            <field name="printer_type">epson_epos</field>
+            <field name="epson_printer_ip">192.168.1.51</field>
+            <field name="station_type">kitchen</field>
+            <field name="location_note">Main kitchen pass</field>
+            <field name="network_hint">Static DHCP reservation, switch port 7</field>
+            <field name="sequence">10</field>
+        </record>
+
+        <record id="demo_printer_bar" model="pos.printer">
+            <field name="name">Bar</field>
+            <field name="printer_type">epson_epos</field>
+            <field name="epson_printer_ip">192.168.1.52</field>
+            <field name="station_type">bar</field>
+            <field name="location_note">Back bar shelf</field>
+            <field name="network_hint">Static DHCP reservation, switch port 8</field>
+            <field name="sequence">20</field>
+        </record>
+
+        <record id="demo_printer_dessert" model="pos.printer">
+            <field name="name">Dessert Station</field>
+            <field name="printer_type">epson_epos</field>
+            <field name="epson_printer_ip">192.168.1.53</field>
+            <field name="station_type">dessert</field>
+            <field name="location_note">Pastry corner</field>
+            <field name="sequence">30</field>
+        </record>
+
+    </data>
+</odoo>

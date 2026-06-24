@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!--
+        Standalone diagnostic page.
+
+        Deliberately NOT part of the POS asset bundle: it is a plain HTML page
+        meant to be opened by on-site staff in a browser that sits on the SAME
+        local network as the printers. The page probes each configured printer
+        IP directly from that browser, mirroring exactly how the POS reaches the
+        printers, and reports which stations are reachable.
+    -->
+    <template id="diagnostics_page" name="POS Printer Diagnostics">
+        <html>
+            <head>
+                <meta charset="utf-8"/>
+                <title>POS Printer Diagnostics</title>
+                <meta name="viewport" content="width=device-width, initial-scale=1"/>
+                <style>
+                    :root { color-scheme: light dark; }
+                    body { font-family: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+                           margin: 0; padding: 0 16px 48px; background: #f6f7f9; color: #1f2933; }
+                    header { padding: 24px 0 8px; }
+                    h1 { font-size: 1.4rem; margin: 0 0 4px; }
+                    .muted { color: #6b7280; font-size: .9rem; }
+                    .toolbar { margin: 16px 0; display: flex; gap: 8px; flex-wrap: wrap; }
+                    button { cursor: pointer; border: 1px solid #d1d5db; background: #fff;
+                             border-radius: 6px; padding: 8px 14px; font-size: .9rem; }
+                    button.primary { background: #714b67; color: #fff; border-color: #714b67; }
+                    button:disabled { opacity: .5; cursor: default; }
+                    table { width: 100%; border-collapse: collapse; background: #fff;
+                            border-radius: 8px; overflow: hidden; box-shadow: 0 1px 2px rgba(0,0,0,.06); }
+                    th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid #eef0f2; font-size: .9rem; }
+                    th { background: #fafbfc; font-weight: 600; }
+                    .pill { display: inline-block; padding: 2px 10px; border-radius: 999px; font-size: .8rem; font-weight: 600; }
+                    .pill.unknown { background: #e5e7eb; color: #374151; }
+                    .pill.ok { background: #d1fae5; color: #065f46; }
+                    .pill.ko { background: #fee2e2; color: #991b1b; }
+                    .pill.testing { background: #fef3c7; color: #92400e; }
+                    code { background: #f1f1f4; padding: 1px 5px; border-radius: 4px; }
+                    .note { margin-top: 20px; background: #fff7ed; border: 1px solid #fed7aa;
+                            border-radius: 8px; padding: 12px 16px; font-size: .85rem; }
+                    a { color: #714b67; }
+                </style>
+            </head>
+            <body>
+                <header>
+                    <h1>POS Printer Diagnostics</h1>
+                    <p class="muted">
+                        Run this page from a device connected to the
+                        <strong>same local network</strong> as your kitchen and bar
+                        printers. It tests each configured printer IP directly from
+                        this browser.
+                    </p>
+                </header>
+
+                <div class="toolbar">
+                    <button id="btn-test-all" class="primary">Test all printers</button>
+                    <button id="btn-reload">Reload printer list</button>
+                    <span id="page-context" class="muted"></span>
+                </div>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Station</th>
+                            <th>Printer</th>
+                            <th>Type</th>
+                            <th>IP / Host</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="printer-rows">
+                        <tr><td colspan="6" class="muted">Loading…</td></tr>
+                    </tbody>
+                </table>
+
+                <div class="note">
+                    <strong>How to read the result.</strong> A <em>Reachable</em> result
+                    means this browser successfully opened a connection to the printer.
+                    An <em>Unreachable</em> result usually means one of: the device is on a
+                    different network, the IP is wrong or not static, the page is served
+                    over HTTPS while the printer only answers on HTTP (mixed content), or
+                    an Epson ePOS printer's self-signed certificate has not yet been
+                    trusted in this browser. For Epson printers, use the
+                    <em>Open printer page</em> link and accept the certificate once, then
+                    re-test.
+                </div>
+
+                <script type="text/javascript"
+                        src="/pos_network_printer_manager/static/src/diagnostics/diagnostics.js"></script>
+            </body>
+        </html>
+    </template>
+
+</odoo>

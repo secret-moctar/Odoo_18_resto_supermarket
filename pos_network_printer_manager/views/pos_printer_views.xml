@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- ============================================================== -->
+    <!-- Order printer form: add management metadata + smart button     -->
+    <!-- ============================================================== -->
+    <record id="view_pos_printer_form_npm" model="ir.ui.view">
+        <field name="name">pos.printer.form.npm</field>
+        <field name="model">pos.printer</field>
+        <field name="inherit_id" ref="point_of_sale.view_pos_printer_form"/>
+        <field name="arch" type="xml">
+
+            <!-- Smart button + archived ribbon at the top of the sheet. -->
+            <xpath expr="//sheet/group" position="before">
+                <field name="active" invisible="1"/>
+                <widget name="web_ribbon" title="Archived" bg_color="text-bg-danger"
+                        invisible="active"/>
+                <div class="oe_button_box" name="button_box">
+                    <button class="oe_stat_button" type="object"
+                            name="action_view_jobs" icon="fa-print">
+                        <field name="job_count" widget="statinfo" string="Jobs"/>
+                    </button>
+                    <button class="oe_stat_button" type="object"
+                            name="action_view_jobs" icon="fa-exclamation-triangle"
+                            invisible="job_failed_count == 0">
+                        <field name="job_failed_count" widget="statinfo"
+                               string="Failures"/>
+                    </button>
+                </div>
+            </xpath>
+
+            <!-- Operational metadata after the native routing fields. -->
+            <xpath expr="//field[@name='product_categories_ids']" position="after">
+                <field name="station_type"/>
+                <field name="location_note"/>
+                <field name="network_hint"/>
+                <field name="sequence"/>
+                <field name="last_job_date" readonly="1"/>
+                <field name="last_job_state" readonly="1"/>
+            </xpath>
+
+        </field>
+    </record>
+
+    <!-- ============================================================== -->
+    <!-- Order printer list: surface station + health at a glance        -->
+    <!-- ============================================================== -->
+    <record id="view_pos_printer_list_npm" model="ir.ui.view">
+        <field name="name">pos.printer.list.npm</field>
+        <field name="model">pos.printer</field>
+        <field name="inherit_id" ref="point_of_sale.view_pos_printer"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='name']" position="after">
+                <field name="station_type" optional="show"/>
+                <field name="job_failed_count" optional="show"
+                       decoration-danger="job_failed_count &gt; 0"/>
+                <field name="last_job_state" optional="hide"/>
+                <field name="active" column_invisible="1"/>
+            </xpath>
+        </field>
+    </record>
+
+</odoo>

@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="res_config_settings_view_form_npm" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.npm</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id"
+               ref="point_of_sale.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+
+            <block id="restaurant_section" position="after">
+                <block title="Network Printer Manager" id="npm_printer_section"
+                       invisible="not pos_config_id">
+                    <setting string="Log Printer Jobs"
+                             help="Record every order-printer attempt so support can monitor printer health remotely.">
+                        <field name="pos_npm_log_jobs"/>
+                    </setting>
+                    <setting string="Also Log Successes"
+                             help="Store successful prints too (full audit trail). Otherwise only failures are kept."
+                             invisible="not pos_npm_log_jobs">
+                        <field name="pos_npm_log_success"/>
+                    </setting>
+                    <setting string="Print Attempts"
+                             help="How many times the browser retries a ticket before giving up. 1 disables retry.">
+                        <field name="pos_npm_max_print_attempts" class="oe_inline"/>
+                    </setting>
+                    <setting string="Retry Delay (ms)"
+                             help="Pause between two attempts of the same ticket."
+                             invisible="pos_npm_max_print_attempts &lt;= 1">
+                        <field name="pos_npm_retry_delay" class="oe_inline"/>
+                    </setting>
+                    <setting string="Printer Diagnostics"
+                             help="Open from a device on the restaurant LAN to test every configured printer IP.">
+                        <a href="/pos_network_printer/diagnostics" target="_blank"
+                           class="btn btn-link" role="button">
+                            <i class="fa fa-stethoscope"/> Open the diagnostic page
+                        </a>
+                    </setting>
+                </block>
+            </block>
+
+        </field>
+    </record>
+
+</odoo>
